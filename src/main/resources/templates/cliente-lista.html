@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Clientes</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">📄 Nota Fiscal MVC</a>
+            <ul class="nav-menu">
+                <li><a href="/clientes/listar" class="nav-link active">Clientes</a></li>
+                <li><a href="/produtos/listar" class="nav-link">Produtos</a></li>
+                <li><a href="/pedidos/listar" class="nav-link">Pedidos</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="flex-header">
+            <div>
+                <h2>Clientes Cadastrados</h2>
+                <p style="color: var(--text-secondary);">Gerencie as informações dos clientes do sistema</p>
+            </div>
+            <a href="/clientes/novo" class="btn btn-primary">+ Novo Cliente</a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nome</th>
+                        <th>Endereço</th>
+                        <th>Telefone</th>
+                        <th>CPF</th>
+                        <th>Crédito (R$)</th>
+                        <th style="text-align: right;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${clientes}">
+                        <td th:text="${c.a01_codigo}"></td>
+                        <td th:text="${c.a01_nome}" style="font-weight: 600;"></td>
+                        <td th:text="${c.a01_endereco}"></td>
+                        <td th:text="${c.a01_telefone}"></td>
+                        <td th:text="${c.a01_cpf}"></td>
+                        <td th:text="${#numbers.formatDecimal(c.a01_credito, 1, 'POINT', 2, 'COMMA')}"></td>
+                        <td style="text-align: right;">
+                            <div class="btn-group" style="justify-content: flex-end; margin-top: 0;">
+                                <a th:href="@{/clientes/editar/{codigo}(codigo=${c.a01_codigo})}" class="btn btn-secondary btn-sm">Editar</a>
+                                <a th:href="@{/clientes/excluir/{codigo}(codigo=${c.a01_codigo})}" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que deseja excluir este cliente?')">Excluir</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(clientes)}">
+                        <td colspan="7" style="text-align: center; color: var(--text-secondary); padding: 30px;">Nenhum cliente cadastrado.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

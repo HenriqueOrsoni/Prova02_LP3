@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Produto</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">📄 Nota Fiscal MVC</a>
+            <ul class="nav-menu">
+                <li><a href="/clientes/listar" class="nav-link">Clientes</a></li>
+                <li><a href="/produtos/listar" class="nav-link active">Produtos</a></li>
+                <li><a href="/pedidos/listar" class="nav-link">Pedidos</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Editar Produto</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 25px;">Modifique os dados do produto e clique em salvar para atualizar no sistema</p>
+
+        <div class="card" style="max-width: 600px;">
+            <form action="/produtos/atualizar" method="post" th:object="${produto}">
+                <!-- Código Oculto para Atualização -->
+                <input type="hidden" th:field="*{a03_codigo}">
+
+                <div class="form-group">
+                    <label>Código do Produto:</label>
+                    <input type="text" th:value="*{a03_codigo}" disabled style="background-color: var(--bg-color); opacity: 0.7;">
+                </div>
+
+                <div class="form-group">
+                    <label for="nome">Nome do Produto:</label>
+                    <input type="text" id="nome" th:field="*{a03_nome}" required placeholder="Ex: Monitor Gamer" maxlength="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="valor">Valor Unitário (R$):</label>
+                    <input type="number" id="valor" th:field="*{a03_valor_unitario}" step="0.01" min="0.01" required placeholder="Ex: 899.90">
+                </div>
+
+                <div class="form-group">
+                    <label for="estoque">Quantidade em Estoque:</label>
+                    <input type="number" id="estoque" th:field="*{a03_quantidade_estoque}" min="0" required placeholder="Ex: 10">
+                </div>
+
+                <div class="btn-group" style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-success">Salvar Alterações</button>
+                    <a href="/produtos/listar" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Novo Pedido</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">📄 Nota Fiscal MVC</a>
+            <ul class="nav-menu">
+                <li><a href="/clientes/listar" class="nav-link">Clientes</a></li>
+                <li><a href="/produtos/listar" class="nav-link">Produtos</a></li>
+                <li><a href="/pedidos/listar" class="nav-link active">Pedidos</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Novo Pedido</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 25px;">Selecione o cliente e a data da nota fiscal para criar um pedido</p>
+
+        <div class="card" style="max-width: 600px;">
+            <form action="/pedidos/salvar" method="post" th:object="${pedido}">
+                
+                <div class="form-group">
+                    <label for="cliente">Selecione o Cliente:</label>
+                    <select id="cliente" th:field="*{a01_codigo}" required>
+                        <option value="0" disabled selected>-- Escolha um Cliente --</option>
+                        <option th:each="c : ${clientes}" th:value="${c.a01_codigo}" th:text="${c.a01_nome + ' (Crédito: R$ ' + #numbers.formatDecimal(c.a01_credito, 1, 'POINT', 2, 'COMMA') + ')'}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="data">Data do Pedido:</label>
+                    <!-- Inicializamos com a data atual por conveniência -->
+                    <input type="date" id="data" th:field="*{a02_data}" required>
+                </div>
+
+                <div class="btn-group" style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-success">Criar Pedido</button>
+                    <a href="/pedidos/listar" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Define a data atual no input de data por padrão se estiver vazio
+        document.getElementById('data').valueAsDate = new Date();
+    </script>
+</body>
+</html>

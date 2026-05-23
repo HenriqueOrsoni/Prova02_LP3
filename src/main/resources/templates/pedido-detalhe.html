@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhe do Pedido</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">📄 Nota Fiscal MVC</a>
+            <ul class="nav-menu">
+                <li><a href="/clientes/listar" class="nav-link">Clientes</a></li>
+                <li><a href="/produtos/listar" class="nav-link">Produtos</a></li>
+                <li><a href="/pedidos/listar" class="nav-link active">Pedidos</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="flex-header">
+            <div>
+                <h2>Detalhe do Pedido</h2>
+                <p style="color: var(--text-secondary);">Visualize as informações do pedido e adicione itens</p>
+            </div>
+            <a href="/pedidos/listar" class="btn btn-secondary">Voltar para Pedidos</a>
+        </div>
+
+        <!-- Alerta de Erro -->
+        <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+        <!-- Informações do Pedido -->
+        <div class="card">
+            <div class="meta-info">
+                <div class="meta-item">
+                    <div class="meta-label">Pedido</div>
+                    <div class="meta-value" th:text="${'Nº ' + pedido.a02_codigo}"></div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Cliente</div>
+                    <div class="meta-value" th:text="${pedido.a01_nome}"></div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Total do Pedido</div>
+                    <div class="meta-value" style="color: var(--success); font-weight: bold;" th:text="${'R$ ' + #numbers.formatDecimal(pedido.a02_valor_total, 1, 'POINT', 2, 'COMMA')}"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Adicionar Item -->
+        <div class="card">
+            <h3 style="margin-top: 0;">Adicionar Item ao Pedido</h3>
+            <form action="/itens/salvar" method="post" class="horizontal-form" th:object="${item}">
+                <!-- Código do pedido oculto -->
+                <input type="hidden" name="a02_codigo" th:value="${pedido.a02_codigo}">
+
+                <div class="form-group">
+                    <label for="produto">Produto:</label>
+                    <select name="a03_codigo" id="produto" required>
+                        <option value="" disabled selected>-- Escolha um Produto --</option>
+                        <option th:each="p : ${produtos}" th:value="${p.a03_codigo}" 
+                                th:text="${p.a03_nome + ' - Estoque: ' + p.a03_quantidade_estoque + ' (R$ ' + #numbers.formatDecimal(p.a03_valor_unitario, 1, 'POINT', 2, 'COMMA') + ')'}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="max-width: 150px; min-width: 100px;">
+                    <label for="quantidade">Quantidade:</label>
+                    <input name="a04_quantidade_item" id="quantidade" type="number" min="1" required placeholder="Qtd">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Adicionar Item</button>
+            </form>
+        </div>
+
+        <!-- Itens do Pedido -->
+        <h3>Itens do Pedido</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cód. Item</th>
+                        <th>Produto</th>
+                        <th style="text-align: center;">Quantidade</th>
+                        <th>Valor do Item (R$)</th>
+                        <th style="text-align: right;">Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="i : ${itens}">
+                        <td th:text="${i.a04_codigo}"></td>
+                        <td th:text="${i.a03_nome}" style="font-weight: 600;"></td>
+                        <td th:text="${i.a04_quantidade_item}" style="text-align: center;"></td>
+                        <td th:text="${#numbers.formatDecimal(i.a04_valor_item, 1, 'POINT', 2, 'COMMA')}"></td>
+                        <td style="text-align: right;">
+                            <!-- Link de exclusão conforme a assinatura: /itens/excluir/{a04}/{a02}/{a03} -->
+                            <a th:href="@{/itens/excluir/{a04}/{a02}/{a03}(a04=${i.a04_codigo}, a02=${i.a02_codigo}, a03=${i.a03_codigo})}" 
+                               class="btn btn-danger btn-sm" 
+                               onclick="return confirm('Deseja realmente remover este item do pedido? O estoque do produto será devolvido.')">Excluir</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(itens)}">
+                        <td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 30px;">Este pedido ainda não possui itens. Adicione um produto acima.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

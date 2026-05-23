@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Novo Cliente</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">📄 Nota Fiscal MVC</a>
+            <ul class="nav-menu">
+                <li><a href="/clientes/listar" class="nav-link active">Clientes</a></li>
+                <li><a href="/produtos/listar" class="nav-link">Produtos</a></li>
+                <li><a href="/pedidos/listar" class="nav-link">Pedidos</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Novo Cliente</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 25px;">Preencha os dados do cliente abaixo para cadastrá-lo no sistema</p>
+
+        <div class="card" style="max-width: 600px;">
+            <form action="/clientes/salvar" method="post" th:object="${cliente}">
+                <div class="form-group">
+                    <label for="nome">Nome completo:</label>
+                    <input type="text" id="nome" th:field="*{a01_nome}" required placeholder="Ex: Maria Silva" maxlength="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="endereco">Endereço:</label>
+                    <input type="text" id="endereco" th:field="*{a01_endereco}" required placeholder="Ex: Rua das Flores, 123" maxlength="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone">Telefone (apenas 11 dígitos numéricos):</label>
+                    <input type="text" id="telefone" th:field="*{a01_telefone}" required placeholder="Ex: 11999999999" pattern="\d{11}">
+                </div>
+
+                <div class="form-group">
+                    <label for="cpf">CPF (apenas 11 dígitos numéricos):</label>
+                    <input type="text" id="cpf" th:field="*{a01_cpf}" required placeholder="Ex: 12345678901" pattern="\d{11}">
+                </div>
+
+                <div class="form-group">
+                    <label for="credito">Crédito Disponível (R$):</label>
+                    <input type="number" id="credito" th:field="*{a01_credito}" step="0.01" min="0" required placeholder="Ex: 1000.00">
+                </div>
+
+                <div class="btn-group" style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-success">Salvar Cliente</button>
+                    <a href="/clientes/listar" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

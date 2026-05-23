@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Pedidos (Notas Fiscais)</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">📄 Nota Fiscal MVC</a>
+            <ul class="nav-menu">
+                <li><a href="/clientes/listar" class="nav-link">Clientes</a></li>
+                <li><a href="/produtos/listar" class="nav-link">Produtos</a></li>
+                <li><a href="/pedidos/listar" class="nav-link active">Pedidos</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="flex-header">
+            <div>
+                <h2>Pedidos Realizados (Notas Fiscais)</h2>
+                <p style="color: var(--text-secondary);">Gerencie as notas fiscais e adicione itens de venda</p>
+            </div>
+            <a href="/pedidos/novo" class="btn btn-primary">+ Novo Pedido</a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código Pedido</th>
+                        <th>Data do Pedido</th>
+                        <th>Cliente</th>
+                        <th>Valor Total (R$)</th>
+                        <th style="text-align: right;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${pedidos}">
+                        <td th:text="${p.a02_codigo}"></td>
+                        <td th:text="${#temporals.format(p.a02_data, 'dd/MM/yyyy')}"></td>
+                        <td th:text="${p.a01_nome}" style="font-weight: 600;"></td>
+                        <td th:text="${#numbers.formatDecimal(p.a02_valor_total, 1, 'POINT', 2, 'COMMA')}" style="font-weight: bold; color: var(--success);"></td>
+                        <td style="text-align: right;">
+                            <div class="btn-group" style="justify-content: flex-end; margin-top: 0;">
+                                <a th:href="@{/pedidos/detalhe/{codigo}(codigo=${p.a02_codigo})}" class="btn btn-primary btn-sm">Ver Detalhes / Itens</a>
+                                <a th:href="@{/pedidos/excluir/{codigo}(codigo=${p.a02_codigo})}" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que deseja excluir este pedido? Todos os itens associados serão removidos e o estoque será devolvido.')">Excluir</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(pedidos)}">
+                        <td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 30px;">Nenhum pedido realizado.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
